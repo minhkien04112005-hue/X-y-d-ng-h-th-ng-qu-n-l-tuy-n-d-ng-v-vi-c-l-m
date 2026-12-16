@@ -1,0 +1,42 @@
+@model RecruitmentAPI.ViewModels.JobFormViewModel
+@{
+    ViewData["Title"] = "Sửa tin tuyển dụng";
+}
+
+<div class="form-page">
+    <div class="page-heading compact">
+        <div>
+            <h1>Sửa tin tuyển dụng</h1>
+            <p>Cập nhật thông tin của tin tuyển dụng #@Model.Id.</p>
+        </div>
+    </div>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="simple-form-card">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="Title"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="field-validation"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Description" class="field-validation"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Deadline"></label>
+            <input asp-for="Deadline" class="form-control" placeholder="dd-MM-yyyy" />
+            <span asp-validation-for="Deadline" class="field-validation"></span>
+            <small class="help-text">Định dạng: dd-MM-yyyy</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+            <a class="btn btn-secondary" asp-action="Index">Hủy</a>
+        </div>
+    </form>
+</div>

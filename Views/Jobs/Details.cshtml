@@ -1,0 +1,59 @@
+@model RecruitmentAPI.Models.Job
+@{
+    ViewData["Title"] = "Chi tiết tin tuyển dụng";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Chi tiết tin tuyển dụng</h1>
+        <p>Thông tin của tin #@Model.Id.</p>
+    </div>
+    <div class="form-actions">
+        @if (!Model.IsDeleted)
+        {
+            <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model.Id">Sửa</a>
+            @if (Model.Deadline >= DateTime.Now)
+            {
+                <a class="btn btn-primary" asp-controller="ApplicationManagement" asp-action="Create" asp-route-jobId="@Model.Id">Tạo hồ sơ ứng tuyển</a>
+            }
+        }
+    </div>
+</div>
+
+<div class="detail-card">
+    <div class="detail-row">
+        <span>Tiêu đề</span>
+        <strong>@Model.Title</strong>
+    </div>
+    <div class="detail-row">
+        <span>Mô tả</span>
+        <div>@(string.IsNullOrWhiteSpace(Model.Description) ? "Chưa có mô tả." : Model.Description)</div>
+    </div>
+    <div class="detail-row">
+        <span>Ngày tạo</span>
+        <div>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+    </div>
+    <div class="detail-row">
+        <span>Hạn ứng tuyển</span>
+        <div>@Model.Deadline.ToString("dd/MM/yyyy")</div>
+    </div>
+    <div class="detail-row">
+        <span>Trạng thái</span>
+        <div>
+            @if (Model.IsDeleted)
+            {
+                <span class="status-badge deleted">Đã xóa mềm</span>
+            }
+            else if (Model.Deadline < DateTime.Now)
+            {
+                <span class="status-badge expired">Hết hạn</span>
+            }
+            else
+            {
+                <span class="status-badge active">Đang tuyển</span>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="back-link"><a asp-action="Index">← Quay lại danh sách</a></div>
