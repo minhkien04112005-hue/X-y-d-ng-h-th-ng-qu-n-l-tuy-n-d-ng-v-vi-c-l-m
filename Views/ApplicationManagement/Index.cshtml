@@ -1,0 +1,66 @@
+@model List<RecruitmentAPI.ViewModels.ApplicationItemViewModel>
+@{
+    ViewData["Title"] = "Quản lý hồ sơ ứng tuyển";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Quản lý hồ sơ ứng tuyển</h1>
+        <p>Xem hồ sơ và theo dõi trạng thái xử lý.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Tạo hồ sơ ứng tuyển</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tin tuyển dụng</th>
+                    <th>Ứng viên</th>
+                    <th>Ngày ứng tuyển</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="table-empty">Chưa có hồ sơ ứng tuyển.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.Application.Id</td>
+                            <td>@(item.Job?.Title ?? ("Job #" + item.Application.JobId))</td>
+                            <td>
+                                <strong>@(item.Candidate?.FullName ?? ("Candidate #" + item.Application.CandidateId))</strong>
+                                @if (item.Candidate != null)
+                                {
+                                    <div class="sub-text">@item.Candidate.Email</div>
+                                }
+                            </td>
+                            <td>@item.Application.AppliedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td><span class="status-badge application-status">@item.Application.Status</span></td>
+                            <td><a asp-action="Details" asp-route-id="@item.Application.Id">Xem / cập nhật</a></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

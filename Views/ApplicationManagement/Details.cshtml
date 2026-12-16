@@ -1,0 +1,74 @@
+@model RecruitmentAPI.ViewModels.ApplicationItemViewModel
+@{
+    ViewData["Title"] = "Chi tiết hồ sơ ứng tuyển";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Hồ sơ ứng tuyển #@Model.Application.Id</h1>
+        <p>Xem thông tin và cập nhật trạng thái theo đúng quy trình.</p>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="detail-card">
+    <div class="detail-row">
+        <span>Tin tuyển dụng</span>
+        <strong>@(Model.Job?.Title ?? ("Job #" + Model.Application.JobId))</strong>
+    </div>
+    <div class="detail-row">
+        <span>Ứng viên</span>
+        <div>
+            <strong>@(Model.Candidate?.FullName ?? ("Candidate #" + Model.Application.CandidateId))</strong>
+            @if (Model.Candidate != null)
+            {
+                <div class="sub-text">@Model.Candidate.Email @(string.IsNullOrWhiteSpace(Model.Candidate.Phone) ? "" : " · " + Model.Candidate.Phone)</div>
+            }
+        </div>
+    </div>
+    <div class="detail-row">
+        <span>Ngày ứng tuyển</span>
+        <div>@Model.Application.AppliedAt.ToString("dd/MM/yyyy HH:mm")</div>
+    </div>
+    <div class="detail-row">
+        <span>Cập nhật lần cuối</span>
+        <div>@(Model.Application.UpdatedAt?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa cập nhật")</div>
+    </div>
+    <div class="detail-row">
+        <span>Trạng thái hiện tại</span>
+        <div><span class="status-badge application-status">@Model.Application.Status</span></div>
+    </div>
+</div>
+
+<div class="status-panel">
+    <h2>Cập nhật trạng thái</h2>
+    <p class="sub-text">Quy trình: Received → Screening → Interview → Passed / Failed</p>
+
+    @if (Model.NextStatuses.Count == 0)
+    {
+        <div class="notice-box">Hồ sơ đã ở trạng thái kết thúc, không còn bước chuyển tiếp.</div>
+    }
+    else
+    {
+        <div class="form-actions">
+            @foreach (var status in Model.NextStatuses)
+            {
+                <form asp-action="UpdateStatus" asp-route-id="@Model.Application.Id" method="post" class="inline-form"
+                      onsubmit="return confirm('Chuyển trạng thái hồ sơ sang @status?');">
+                    <input type="hidden" name="status" value="@status" />
+                    <button type="submit" class="btn btn-primary">Chuyển sang @status</button>
+                </form>
+            }
+        </div>
+    }
+</div>
+
+<div class="back-link"><a asp-action="Index">← Quay lại danh sách hồ sơ</a></div>

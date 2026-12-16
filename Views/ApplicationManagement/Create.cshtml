@@ -1,0 +1,50 @@
+@model RecruitmentAPI.ViewModels.ApplicationCreateViewModel
+@{
+    ViewData["Title"] = "Tạo hồ sơ ứng tuyển";
+}
+
+<div class="form-page">
+    <div class="page-heading compact">
+        <div>
+            <h1>Tạo hồ sơ ứng tuyển</h1>
+            <p>Chọn tin tuyển dụng và ứng viên. Hệ thống sẽ tự kiểm tra hồ sơ trùng.</p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post" class="simple-form-card">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <div class="form-group">
+            <label asp-for="JobId"></label>
+            <select asp-for="JobId" class="form-control">
+                <option value="0">-- Chọn tin tuyển dụng --</option>
+                @foreach (var job in Model.Jobs)
+                {
+                    <option value="@job.Id">@job.Title - hạn @job.Deadline.ToString("dd/MM/yyyy")</option>
+                }
+            </select>
+            <span asp-validation-for="JobId" class="field-validation"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CandidateId"></label>
+            <select asp-for="CandidateId" class="form-control">
+                <option value="0">-- Chọn ứng viên --</option>
+                @foreach (var candidate in Model.Candidates)
+                {
+                    <option value="@candidate.Id">@candidate.FullName - @candidate.Email</option>
+                }
+            </select>
+            <span asp-validation-for="CandidateId" class="field-validation"></span>
+        </div>
+
+        <div class="notice-box">
+            Mỗi ứng viên chỉ được tạo một hồ sơ cho cùng một tin tuyển dụng. Nếu đã tồn tại, hệ thống sẽ báo trùng và không tạo thêm.
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Tạo hồ sơ</button>
+            <a class="btn btn-secondary" asp-action="Index">Hủy</a>
+        </div>
+    </form>
+</div>
