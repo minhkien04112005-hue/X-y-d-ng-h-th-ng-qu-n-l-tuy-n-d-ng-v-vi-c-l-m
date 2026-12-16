@@ -1,0 +1,81 @@
+@model List<RecruitmentAPI.Models.Candidate>
+@{
+    ViewData["Title"] = "Quản lý ứng viên";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Quản lý ứng viên</h1>
+        <p>Xem, thêm, sửa và xóa mềm thông tin ứng viên.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Thêm ứng viên</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Số điện thoại</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="table-empty">Chưa có ứng viên.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var candidate in Model)
+                    {
+                        <tr class="@(candidate.IsDeleted ? "row-deleted" : "")">
+                            <td>#@candidate.Id</td>
+                            <td><strong>@candidate.FullName</strong></td>
+                            <td>@candidate.Email</td>
+                            <td>@(string.IsNullOrWhiteSpace(candidate.Phone) ? "-" : candidate.Phone)</td>
+                            <td>
+                                @if (candidate.IsDeleted)
+                                {
+                                    <span class="status-badge deleted">Đã xóa</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge active">Hoạt động</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="table-actions">
+                                    <a asp-action="Details" asp-route-id="@candidate.Id">Xem</a>
+                                    @if (!candidate.IsDeleted)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@candidate.Id">Sửa</a>
+                                        <form asp-action="Delete" asp-route-id="@candidate.Id" method="post" class="inline-form"
+                                              onsubmit="return confirm('Bạn có chắc muốn xóa mềm ứng viên này?');">
+                                            <button type="submit" class="link-button danger-link">Xóa</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

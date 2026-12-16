@@ -1,0 +1,45 @@
+@model RecruitmentAPI.Models.Candidate
+@{
+    ViewData["Title"] = "Chi tiết ứng viên";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Chi tiết ứng viên</h1>
+        <p>Thông tin ứng viên #@Model.Id.</p>
+    </div>
+    @if (!Model.IsDeleted)
+    {
+        <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model.Id">Sửa thông tin</a>
+    }
+</div>
+
+<div class="detail-card">
+    <div class="detail-row">
+        <span>Họ và tên</span>
+        <strong>@Model.FullName</strong>
+    </div>
+    <div class="detail-row">
+        <span>Email</span>
+        <div>@Model.Email</div>
+    </div>
+    <div class="detail-row">
+        <span>Số điện thoại</span>
+        <div>@(string.IsNullOrWhiteSpace(Model.Phone) ? "Chưa có" : Model.Phone)</div>
+    </div>
+    <div class="detail-row">
+        <span>Trạng thái</span>
+        <div>
+            @if (Model.IsDeleted)
+            {
+                <span class="status-badge deleted">Đã xóa mềm</span>
+            }
+            else
+            {
+                <span class="status-badge active">Hoạt động</span>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="back-link"><a asp-action="Index">← Quay lại danh sách</a></div>
